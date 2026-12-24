@@ -1,0 +1,35 @@
+# timezone is used only for feeds whose dates carry no offset.
+[[feeds]]
+name = "The Elec Korea (chip section)"
+url = "https://www.thelec.kr/rss/S1N2.xml"
+timezone = "Asia/Seoul"
+
+[[feeds]]
+name = "The Elec (English)"
+url = "https://www.thelec.net/rss/allArticle.xml"
+timezone = "Asia/Seoul"
+
+[[feeds]]
+name = "ETNews"
+url = "https://rss.etnews.com/Section901.xml"
+timezone = "Asia/Seoul"
+
+[[feeds]]
+name = "DIGITIMES"
+url = "https://www.digitimes.com/rss/daily.xml"
+timezone = "Asia/Taipei"
+
+[[feeds]]
+name = "TechNews Taiwan"
+url = "https://cdn.technews.tw/feed/"
+timezone = "Asia/Taipei"
+
+[[feeds]]
+name = "EE Times Japan"
+url = "https://rss.itmedia.co.jp/rss/2.0/eetimes.xml"
+timezone = "Asia/Tokyo"
+
+[[feeds]]
+name = "TrendForce"
+url = "https://www.trendforce.com/feed/Semiconductors.html"
+timezone = "Asia/Taipei"

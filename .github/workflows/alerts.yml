@@ -1,0 +1,60 @@
+name: Memory chip alerts
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [dry-run, test-push, live]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alerts
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'live' }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Restore the list of items already handled
+        if: env.LIVE == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: state-
+      - name: Check feeds and send alerts
+        if: env.LIVE == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python alerts.py ${{ inputs.mode == 'live' && '--start' || '' }}
+      - name: Save the list of items already handled
+        if: always() && env.LIVE == 'true' && hashFiles('state.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check that both secrets are set
+        if: env.LIVE != 'true'
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAS_TOPIC: ${{ secrets.NTFY_TOPIC != '' }}
+        run: echo "ANTHROPIC_API_KEY set=$HAS_KEY, NTFY_TOPIC set=$HAS_TOPIC"
+      - name: Manual test
+        if: env.LIVE != 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python alerts.py "--$MODE"
