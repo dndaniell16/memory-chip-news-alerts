@@ -67,7 +67,8 @@ You see only a headline and a short excerpt, so state nothing they do not say.
 For each item return its id and:
 - relevant: true only if it reports something new that bears on memory supply, demand, \
 prices, contracts, capacity, technology, regulation or a memory maker's results. False for \
-stock tips, price targets, personal positions, promotion, and stories that only mention memory.
+stock tips, price targets, personal positions, promotion, explainers of older news, and stories \
+mainly about another product, such as processors, that only mention memory.
 - duplicate: true if it tells the same news as an earlier item in this batch or in \
 already_sent. A real update to a story is not a duplicate.
 - kind: "official" if a company, government or court said it on the record; "data" if it is \
