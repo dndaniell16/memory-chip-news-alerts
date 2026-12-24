@@ -13,7 +13,7 @@ Add two repository secrets under Settings → Secrets and variables → Actions:
 - `ANTHROPIC_API_KEY`: a Claude API key
 - `NTFY_TOPIC`: a long random topic name. Anyone who knows it can read the alerts.
 
-To try it, open Actions → Memory chip alerts → Run workflow and choose a mode. To change sources, edit `feeds.toml`.
+To try it, open Actions → Memory chip alerts → Run workflow and choose a mode. `live` also creates the saved spending record if it is missing. `timer` is for an outside scheduler and stops instead, like a scheduled run. To change sources, edit `feeds.toml`.
 
 GitHub pauses scheduled workflows in public repositories after 60 days without repository activity. Turn it back on from the Actions tab.
 

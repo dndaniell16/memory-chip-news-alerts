@@ -2,12 +2,12 @@ name: Memory chip alerts
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [dry-run, test-push, live]
+        options: [dry-run, test-push, live, timer]
         default: dry-run
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'live' }}
+      LIVE: ${{ github.event_name == 'schedule' || inputs.mode == 'live' || inputs.mode == 'timer' }}
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v7
