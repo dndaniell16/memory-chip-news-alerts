@@ -1,6 +1,8 @@
 name: Memory chip alerts
 
 on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       mode:
